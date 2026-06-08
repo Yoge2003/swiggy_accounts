@@ -1,0 +1,7 @@
+streamlit>=1.32.0
+mysql-connector-python>=8.0.33
+pandas>=2.0.0
+plotly>=5.18.0
+fpdf2>=2.7.0
+openpyxl>=3.1.0
+bcrypt>=4.1.0
