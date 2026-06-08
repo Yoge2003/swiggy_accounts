@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Track your Swiggy delivery earnings, expenses, and cash flow — offline-first mobile app.">
     <title>Swiggy Finance</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
@@ -18,6 +19,7 @@
 <body>
 
     <div class="container">
+
         <!-- HEADER -->
         <header>
             <h1><span class="brand">🛵</span> Swiggy Finance</h1>
@@ -26,9 +28,13 @@
 
         <!-- DASHBOARD VIEW -->
         <div id="view-dashboard" class="view active">
+
             <div class="card hero">
-                <div class="label">Net Profit Balance</div>
+                <div class="label">NET PROFIT BALANCE</div>
                 <div class="value" id="dash-net-profit">₹0.00</div>
+                <div style="font-size:12px; opacity:0.8; font-weight:600; margin-top:6px;">
+                    Earnings minus your actual costs
+                </div>
             </div>
 
             <div class="stats-grid">
@@ -43,87 +49,120 @@
             </div>
 
             <div class="list-header">
-                <h3>Recent Activity</h3>
-                <a href="#" onclick="switchView('history')" style="color: var(--primary); font-weight: 700; font-size: 14px; text-decoration: none;">See All</a>
+                <h3 style="border:none; margin-bottom:0; padding-bottom:0; display:inline; font-size:16px;">Recent Activity</h3>
+                <a href="#" onclick="switchView('history')" style="color: var(--primary); font-weight: 700; font-size: 13px; text-decoration: none;">See All →</a>
             </div>
-            <div id="recent-list">
-                <!-- Transactions injected here -->
+            <div class="card" style="padding: 8px 18px;">
+                <div id="recent-list">
+                    <!-- Transactions injected here -->
+                </div>
             </div>
         </div>
 
         <!-- ADD TRANSACTION VIEW -->
         <div id="view-add" class="view">
             <h3>Add New Entry</h3>
+
             <div class="tabs">
-                <div class="tab active" onclick="switchAddTab('income', this)">Income</div>
-                <div class="tab" onclick="switchAddTab('expense', this)">Expense</div>
-                <div class="tab" onclick="switchAddTab('transfer', this)">Transfer</div>
+                <div class="tab active" id="tab-income"   onclick="switchAddTab('income', this)">💚 Income</div>
+                <div class="tab"        id="tab-expense"  onclick="switchAddTab('expense', this)">🔴 Expense</div>
+                <div class="tab"        id="tab-transfer" onclick="switchAddTab('transfer', this)">🔄 Transfer</div>
             </div>
 
-            <form id="add-form">
-                <input type="hidden" id="in-type" value="income">
-                
-                <div class="form-group">
-                    <label>Date</label>
-                    <input type="date" id="in-date" required>
-                </div>
+            <div class="card">
+                <form id="add-form">
+                    <input type="hidden" id="in-type" value="income">
 
-                <div class="form-group">
-                    <label>Amount (₹)</label>
-                    <input type="number" id="in-amount" placeholder="0.00" step="0.01" required>
-                </div>
+                    <div class="form-group">
+                        <label for="in-date"><i class="fa-regular fa-calendar" style="color:var(--primary);margin-right:6px;"></i>Date</label>
+                        <input type="date" id="in-date" required>
+                    </div>
 
-                <div class="form-group" id="group-category">
-                    <label>Category</label>
-                    <select id="in-category">
-                        <!-- Options changed dynamically based on type -->
-                    </select>
-                </div>
+                    <div class="form-group">
+                        <label for="in-amount"><i class="fa-solid fa-indian-rupee-sign" style="color:var(--primary);margin-right:6px;"></i>Amount (₹)</label>
+                        <input type="number" id="in-amount" placeholder="0.00" step="0.01" min="0" required>
+                    </div>
 
-                <div class="form-group">
-                    <label>Description</label>
-                    <textarea id="in-desc" rows="2" placeholder="Notes..."></textarea>
-                </div>
+                    <div class="form-group" id="group-category">
+                        <label for="in-category"><i class="fa-solid fa-tag" style="color:var(--primary);margin-right:6px;"></i>Category</label>
+                        <select id="in-category">
+                            <!-- Options changed dynamically based on type -->
+                        </select>
+                    </div>
 
-                <button type="submit" class="btn">Save Transaction</button>
-            </form>
+                    <div class="form-group">
+                        <label for="in-desc"><i class="fa-solid fa-pen-to-square" style="color:var(--primary);margin-right:6px;"></i>Notes</label>
+                        <textarea id="in-desc" rows="2" placeholder="Optional notes..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" id="submit-btn">
+                        <i class="fa-solid fa-check" style="margin-right:8px;"></i>Save Transaction
+                    </button>
+                </form>
+            </div>
         </div>
 
         <!-- HISTORY VIEW -->
         <div id="view-history" class="view">
-            <div class="list-header">
-                <h3>All Transactions</h3>
-            </div>
-            <div id="full-list">
-                <!-- Full history injected here -->
+            <h3>All Transactions</h3>
+            <div class="card" style="padding: 8px 18px;">
+                <div id="full-list">
+                    <!-- Full history injected here -->
+                </div>
             </div>
         </div>
 
         <!-- ANALYTICS VIEW -->
         <div id="view-analytics" class="view">
             <h3>Analytics</h3>
+
             <div class="card">
+                <div style="font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;">
+                    📊 Income vs Expense
+                </div>
                 <canvas id="incomeExpenseChart"></canvas>
             </div>
+
             <div class="card">
+                <div style="font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;">
+                    🥧 Expense Breakdown
+                </div>
                 <canvas id="categoryChart"></canvas>
             </div>
         </div>
 
         <!-- SETTINGS VIEW -->
         <div id="view-settings" class="view">
-            <h3>Settings & Backups</h3>
+            <h3>Settings &amp; Backup</h3>
+
             <div class="card">
-                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
-                    Download a backup of your data to save it on your phone or send it to your email.
+                <div style="font-size:14px;font-weight:700;color:var(--text-main);margin-bottom:6px;">
+                    <i class="fa-solid fa-cloud-arrow-up" style="color:var(--primary);margin-right:8px;"></i>Data Backup
+                </div>
+                <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;">
+                    Download a backup of all your transactions, or import a previously saved file.
                 </p>
-                <button class="btn" onclick="exportData()" style="margin-bottom: 10px;">📤 Export Data (JSON)</button>
-                <button class="btn" onclick="document.getElementById('import-file').click()" style="background: var(--secondary); margin-bottom: 10px;">📥 Import Data</button>
+                <button class="btn" onclick="exportData()" style="margin-bottom:10px;">
+                    <i class="fa-solid fa-file-export" style="margin-right:8px;"></i>Export Data (JSON)
+                </button>
+                <button class="btn" onclick="document.getElementById('import-file').click()"
+                    style="background:linear-gradient(135deg,#0f172a,#1e293b); box-shadow:0 8px 20px rgba(15,23,42,0.3);">
+                    <i class="fa-solid fa-file-import" style="margin-right:8px;"></i>Import Backup
+                </button>
                 <input type="file" id="import-file" class="hidden" accept=".json">
-                
-                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #e2e8f0;">
-                
-                <button class="btn" onclick="clearData()" style="background: var(--danger); box-shadow: none;">🗑️ Delete All Data</button>
+            </div>
+
+            <div class="card" style="border:2px solid rgba(239,68,68,0.2);">
+                <div style="font-size:14px;font-weight:700;color:#dc2626;margin-bottom:6px;">
+                    <i class="fa-solid fa-triangle-exclamation" style="margin-right:8px;"></i>Danger Zone
+                </div>
+                <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;">
+                    Permanently delete all transactions. This action cannot be undone.
+                </p>
+                <button class="btn" onclick="clearData()"
+                    style="background:linear-gradient(135deg,#ef4444,#dc2626); box-shadow:0 8px 20px rgba(239,68,68,0.35);">
+                    <i class="fa-solid fa-trash" style="margin-right:8px;"></i>Delete All Data
+                </button>
             </div>
         </div>
 
@@ -131,23 +170,23 @@
 
     <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
-        <div class="nav-item active" onclick="switchView('dashboard', this)">
+        <div class="nav-item active" id="nav-dashboard" onclick="switchView('dashboard', this)">
             <i class="fa-solid fa-house"></i>
             <span>Home</span>
         </div>
-        <div class="nav-item" onclick="switchView('history', this)">
+        <div class="nav-item" id="nav-history" onclick="switchView('history', this)">
             <i class="fa-solid fa-list-ul"></i>
             <span>History</span>
         </div>
-        <div class="nav-item" onclick="switchView('add', this)">
-            <i class="fa-solid fa-circle-plus" style="font-size: 32px; color: var(--primary);"></i>
+        <div class="nav-item" id="nav-add" onclick="switchView('add', this)">
+            <i class="fa-solid fa-circle-plus"></i>
             <span>Add</span>
         </div>
-        <div class="nav-item" onclick="switchView('analytics', this)">
+        <div class="nav-item" id="nav-analytics" onclick="switchView('analytics', this)">
             <i class="fa-solid fa-chart-line"></i>
             <span>Analytics</span>
         </div>
-        <div class="nav-item" onclick="switchView('settings', this)">
+        <div class="nav-item" id="nav-settings" onclick="switchView('settings', this)">
             <i class="fa-solid fa-gear"></i>
             <span>Settings</span>
         </div>
